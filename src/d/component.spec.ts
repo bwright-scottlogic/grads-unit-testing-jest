@@ -9,12 +9,15 @@ describe('Component', () => {
         component.setUser(mockData);
     });
 
-    it('should return age as undefined if no user', () => {
-        expect(component.age).toBeUndefined();
-    });
-
     it('should correctly identify the user age', () => {
         expect(component.age).toEqual(mockData.age);
+    });
+
+    it('should throw on get age if user is undefined', () => {
+        expect(() => {
+            component.setUser(void 0);
+            component.age;
+        }).toThrow();
     });
 
     it('should increment the age of the user', () => {
