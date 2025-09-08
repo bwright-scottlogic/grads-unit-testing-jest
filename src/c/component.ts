@@ -18,6 +18,10 @@ export class SimpleBank {
             throw new Error('Withdraw amount must be more than zero');
         }
 
+        if (this.balance <= 0 || this.balance - amount < 0) {
+            throw new Error('Insufficient balance!');
+        }
+
         this._balance -= amount;
     }
 }
