@@ -1,16 +1,14 @@
 import { Component, User } from './component';
 
-const mockData: User = { id: 'foo', name: 'bar', age: 40 };
-
 describe('Component', () => {
     let component: Component;
     beforeEach(() => {
         component = new Component();
-        component.setUser(mockData);
     });
 
     it('should correctly identify the user age', () => {
-        expect(component.age).toEqual(mockData.age);
+        component.setUser(mockUser());
+        expect(component.age).toEqual(mockUser().age);
     });
 
     it('should throw on get age if user is undefined', () => {
@@ -21,8 +19,9 @@ describe('Component', () => {
     });
 
     it('should increment the age of the user', () => {
+        component.setUser(mockUser());
         component.incrementAge();
-        expect(component.age).toEqual(41);
+        expect(component.age).toEqual(mockUser().age + 1);
     });
 
     it('should throw on increment age if user is undefined', () => {
@@ -33,8 +32,9 @@ describe('Component', () => {
     });
 
     it('should decrement the age of the user', () => {
+        component.setUser(mockUser());
         component.decrementAge();
-        expect(component.age).toEqual(39);
+        expect(component.age).toEqual(mockUser().age - 1);
     });
 
     it('should throw on decrement age if user is undefined', () => {
@@ -43,4 +43,8 @@ describe('Component', () => {
             component.decrementAge();
         }).toThrow();
     });
+
+    function mockUser(): User {
+        return <User>{ id: 'foo', name: 'bar', age: 40 };
+    }
 });
