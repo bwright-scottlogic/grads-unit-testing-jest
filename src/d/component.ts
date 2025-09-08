@@ -11,8 +11,9 @@ export class Component {
         this._user = user;
     }
 
-    public get age(): number | undefined {
-        return this._user?.age;
+    public get age(): number {
+        if (!this._user) throw new Error('Cannot get age, user undefined');
+        return this._user.age;
     }
 
     public incrementAge(): void {
